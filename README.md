@@ -1,72 +1,36 @@
-<p align="center"><img src="vscode/assets/logo.png" width="96" alt="Kosmodrom"></p>
+<p align="center"><img src="assets/logo.svg" width="96" alt="Kosmodrom"></p>
 
-# Kosmodrom plugins for Cursor, VS Code, GitHub Copilot and Gemini CLI
+# Kosmodrom plugin for Cursor
 
-Connects your coding agent to [Kosmodrom](https://kosmodrom.ai), a task tracker for product teams, through the
-Kosmodrom MCP server. The agent can read and update projects, features, tasks and bugs, work with team chats, worklogs
-and agent memory, and read the code of the product repositories connected to Kosmodrom - on behalf of the signed-in
-user and within their privileges.
+Cursor is now called Grok Build; the plugin format is the same.
 
-## Plugins
-
-| Plugin | Folder | Format | Clients |
-|---|---|---|---|
-| `kosmodrom` for Cursor | [`cursor`](cursor) | Cursor plugin (`.cursor-plugin/plugin.json`) | Cursor |
-| `kosmodrom` for VS Code | [`vscode`](vscode) | [Agent Plugins 1.0](https://agent-plugins.org) (`plugin.json`, `mcp.json`) | VS Code (GitHub Copilot), Copilot CLI |
-| `kosmodrom` for Gemini CLI | repository root | [Gemini CLI extension](https://geminicli.com/docs/extensions/reference/) (`gemini-extension.json`) | Gemini CLI |
-
-The repository is a plugin marketplace for Cursor (`.cursor-plugin/marketplace.json`) and for VS Code and Copilot CLI
-(`.github/plugin/marketplace.json`). Gemini CLI installs an extension from a repository only when `gemini-extension.json`
-is in the root, so this manifest has no folder of its own.
+Connects Cursor to [Kosmodrom](https://kosmodrom.ai), a task tracker for product teams, through the Kosmodrom MCP server.
+The agent can read and update projects, features, tasks and bugs, work with team chats, worklogs and agent memory, and
+read the code of the product repositories connected to Kosmodrom - on behalf of the signed-in user and within their
+privileges.
 
 ## Servers
 
-| Server | Address | Sign-in | Plugins |
-|---|---|---|---|
-| `kosmodrom` | `https://mcp.kosmodrom.ai` | OAuth: the client opens Kosmodrom sign-in and asks to allow access | Cursor, VS Code, Gemini CLI |
-| `kosmodrom-token` | `https://mcp-pat.kosmodrom.ai` | Personal access token in the `KOSMODROM_TOKEN` variable | Cursor, Gemini CLI |
+| Server | Address | Sign-in |
+|---|---|---|
+| `kosmodrom` | `https://mcp.kosmodrom.ai` | OAuth: the client opens Kosmodrom sign-in and asks to allow access |
+| `kosmodrom-token` | `https://mcp-pat.kosmodrom.ai` | Personal access token in the `KOSMODROM_TOKEN` variable |
 
 A personal token is issued in the Kosmodrom profile, **AI agents** tab. Tokens have the `read` scope and, optionally,
 `write`; a token can be revoked in the profile at any time.
 
-Agent Plugins 1.0 has no way to ask the user for a secret, so the VS Code plugin declares only the OAuth server.
-To use a personal token in VS Code, install Kosmodrom from the MCP server gallery (`@mcp` in the Extensions view) and
-choose the `mcp-pat.kosmodrom.ai` remote, or add the server to your `mcp.json` with an `${input:...}` variable.
-
 ## Install
 
-**Cursor** - search for **Kosmodrom** in the Cursor Marketplace, or copy the `cursor` folder into
-`~/.cursor/plugins/local/kosmodrom` and restart Cursor. Then open **Settings → MCP** and enable `kosmodrom` (OAuth),
-or set `KOSMODROM_TOKEN` and enable `kosmodrom-token`.
-
-**VS Code (GitHub Copilot)** - enable `chat.plugins.enabled`, run **Chat: Install Plugin From Source** and enter
-`Kosmodrom-ai/plugins`. Then start the `kosmodrom` server from the MCP server list and sign in to Kosmodrom.
-
-**GitHub Copilot CLI**:
+Copy this repository into `~/.cursor/plugins/local/kosmodrom`:
 
 ```sh
-copilot plugin marketplace add Kosmodrom-ai/plugins
-copilot plugin install kosmodrom@soft-artel
+git clone https://github.com/Kosmodrom-ai/plugin-cursor ~/.cursor/plugins/local/kosmodrom
 ```
 
-**Gemini CLI**:
+Restart Cursor, open **Settings → MCP** and choose one way to sign in:
 
-```sh
-gemini extensions install https://github.com/Kosmodrom-ai/plugins
-```
-
-The installer asks for a Kosmodrom personal access token. It is optional: press Enter to skip it. Restart Gemini CLI,
-then choose one way to sign in:
-
-- **OAuth** - run `/mcp auth kosmodrom` in Gemini CLI, confirm, and allow access on the Kosmodrom page in the browser.
-  Without a token Gemini CLI reports a missing setting and shows `kosmodrom-token` as disconnected; this does not affect
-  `kosmodrom`. To turn the unused server off, run `/mcp disable kosmodrom-token`.
-- **Personal token**, for example on a server without a browser - enter it during installation or later with
-  `gemini extensions config kosmodrom KOSMODROM_TOKEN`, then restart Gemini CLI. The `kosmodrom-token` server connects,
-  and `kosmodrom` needs no sign-in. Gemini CLI keeps the token in the system keychain, or in
-  its own encrypted file where there is no keychain.
-
-Update to the latest release with `gemini extensions update kosmodrom`.
+- **OAuth** - enable `kosmodrom` and allow access on the Kosmodrom page in the browser.
+- **Personal token** - set `KOSMODROM_TOKEN` and enable `kosmodrom-token`.
 
 ## What the agent gets
 
@@ -77,9 +41,9 @@ Update to the latest release with `gemini extensions update kosmodrom`.
 
 Deleting data and releasing versions happen only at the user's explicit request.
 
-## Docker MCP Catalog
+## Other clients
 
-`docker/server.yaml` is the entry for the [Docker MCP Catalog](https://github.com/docker/mcp-registry).
+Kosmodrom plugins for [VS Code and Copilot CLI](https://github.com/Kosmodrom-ai/plugin-vscode) and [Gemini CLI](https://github.com/Kosmodrom-ai/plugin-gemini) live in their own repositories.
 
 ## License
 
@@ -89,15 +53,7 @@ Deleting data and releasing versions happen only at the user's explicit request.
 
 ## Кратко по-русски
 
-В репозитории плагины Космодрома для Cursor (`cursor`), для VS Code с GitHub Copilot и Copilot CLI
-(`vscode`, открытый формат Agent Plugins 1.0) и расширение для Gemini CLI (`gemini-extension.json` в корне).
-Сервер `kosmodrom` входит через OAuth (`https://mcp.kosmodrom.ai`) во всех. В Cursor и Gemini CLI есть второй сервер,
-`kosmodrom-token`: вход по персональному токену из профиля Космодрома, вкладка «AI Агенты»
-(`https://mcp-pat.kosmodrom.ai`, переменная `KOSMODROM_TOKEN`).
-В VS Code вход по токену доступен через галерею MCP (`@mcp`).
-
-Установка в VS Code: команда **Chat: Install Plugin From Source** → `Kosmodrom-ai/plugins`.
-
-Установка в Gemini CLI: `gemini extensions install https://github.com/Kosmodrom-ai/plugins`, запрос токена можно
-пропустить клавишей Enter. После перезапуска - вход через OAuth командой `/mcp auth kosmodrom` или по персональному
-токену: `gemini extensions config kosmodrom KOSMODROM_TOKEN`. Обновление: `gemini extensions update kosmodrom`.
+Плагин Космодрома для Cursor (теперь Grok Build). Установка: склонировать репозиторий в
+`~/.cursor/plugins/local/kosmodrom`, перезапустить Cursor и включить сервер в **Settings → MCP**.
+Сервер `kosmodrom` входит через OAuth (`https://mcp.kosmodrom.ai`). Сервер `kosmodrom-token` входит по персональному
+токену из профиля Космодрома, вкладка «AI Агенты» (`https://mcp-pat.kosmodrom.ai`, переменная `KOSMODROM_TOKEN`).

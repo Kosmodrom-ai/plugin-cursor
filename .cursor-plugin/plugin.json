@@ -7,7 +7,7 @@
     "email": "info@soft-artel.com"
   },
   "homepage": "https://www.kosmodrom.ai/en/",
-  "repository": "https://github.com/Kosmodrom-ai/plugins",
+  "repository": "https://github.com/Kosmodrom-ai/plugin-cursor",
   "license": "MIT",
   "logo": "assets/logo.svg",
   "keywords": ["kosmodrom", "task-tracker", "project-management", "mcp", "tasks", "bugs"],
