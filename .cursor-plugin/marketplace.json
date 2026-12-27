@@ -10,7 +10,7 @@
   "plugins": [
     {
       "name": "kosmodrom",
-      "source": "plugins/cursor",
+      "source": "cursor",
       "description": "Kosmodrom task tracker in Cursor: projects, features, tasks, bugs, team chats and code context through the Kosmodrom MCP server."
     }
   ]

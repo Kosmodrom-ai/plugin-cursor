@@ -9,7 +9,7 @@
     "url": "https://www.kosmodrom.ai/en/"
   },
   "homepage": "https://www.kosmodrom.ai/en/",
-  "repository": "https://github.com/Soft-Artel/kosmodrom-plugin",
+  "repository": "https://github.com/Kosmodrom-ai/plugins",
   "license": "MIT",
   "keywords": ["kosmodrom", "task-tracker", "project-management", "mcp", "tasks", "bugs"],
   "extensions": {

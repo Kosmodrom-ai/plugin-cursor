@@ -11,7 +11,7 @@
   "plugins": [
     {
       "name": "kosmodrom",
-      "source": "./plugins/vscode",
+      "source": "./vscode",
       "description": "Kosmodrom task tracker in VS Code and GitHub Copilot: projects, features, tasks, bugs, team chats and code context through the Kosmodrom MCP server.",
       "version": "1.0.0"
     }
