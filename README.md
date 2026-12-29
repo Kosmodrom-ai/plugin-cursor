@@ -43,7 +43,7 @@ Deleting data and releasing versions happen only at the user's explicit request.
 
 ## Other clients
 
-Kosmodrom plugins for [VS Code and Copilot CLI](https://github.com/Kosmodrom-ai/plugin-vscode) and [Gemini CLI](https://github.com/Kosmodrom-ai/plugin-gemini) live in their own repositories.
+Kosmodrom plugins for [VS Code and Copilot CLI](https://github.com/Kosmodrom-ai/plugin-vscode), [Gemini CLI](https://github.com/Kosmodrom-ai/plugin-gemini), [Kimi Code](https://github.com/Kosmodrom-ai/plugin-kimi-code) and [ChatGPT](https://github.com/Kosmodrom-ai/plugin-chatgpt) live in their own repositories.
 
 ## License
 
