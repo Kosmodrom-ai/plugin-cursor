@@ -1,10 +1,10 @@
 <p align="center"><img src="assets/logo.svg" width="96" alt="Kosmodrom"></p>
 
-# Kosmodrom plugin for Cursor
+# Kosmodrom plugin for Grok Build (formerly Cursor)
 
-Cursor is now called Grok Build; the plugin format is the same.
+Cursor is now called Grok Build; the plugin format and `.cursor-plugin` folder are the same.
 
-Connects Cursor to [Kosmodrom](https://kosmodrom.ai), a task tracker for product teams, through the Kosmodrom MCP server.
+Connects Grok Build (formerly Cursor) to [Kosmodrom](https://www.kosmodrom.ai/en/), a task tracker for product teams, through the Kosmodrom MCP server.
 The agent can read and update projects, features, tasks and bugs, work with team chats, worklogs and agent memory, and
 read the code of the product repositories connected to Kosmodrom - on behalf of the signed-in user and within their
 privileges.
@@ -27,7 +27,7 @@ Copy this repository into `~/.cursor/plugins/local/kosmodrom`:
 git clone https://github.com/Kosmodrom-ai/plugin-cursor ~/.cursor/plugins/local/kosmodrom
 ```
 
-Restart Cursor, open **Settings → MCP** and choose one way to sign in:
+Restart Grok Build (formerly Cursor), open **Settings → MCP** and choose one way to sign in:
 
 - **OAuth** - enable `kosmodrom` and allow access on the Kosmodrom page in the browser.
 - **Personal token** - set `KOSMODROM_TOKEN` and enable `kosmodrom-token`.
@@ -53,7 +53,7 @@ Kosmodrom plugins for [VS Code and Copilot CLI](https://github.com/Kosmodrom-ai/
 
 ## Кратко по-русски
 
-Плагин Космодрома для Cursor (теперь Grok Build). Установка: склонировать репозиторий в
-`~/.cursor/plugins/local/kosmodrom`, перезапустить Cursor и включить сервер в **Settings → MCP**.
+Плагин Космодрома для Grok Build (бывший Cursor). Установка: склонировать репозиторий в
+`~/.cursor/plugins/local/kosmodrom`, перезапустить Grok Build и включить сервер в **Settings → MCP**.
 Сервер `kosmodrom` входит через OAuth (`https://mcp.kosmodrom.ai`). Сервер `kosmodrom-token` входит по персональному
 токену из профиля Космодрома, вкладка «AI Агенты» (`https://mcp-pat.kosmodrom.ai`, переменная `KOSMODROM_TOKEN`).

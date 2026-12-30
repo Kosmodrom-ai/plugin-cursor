@@ -1,7 +1,7 @@
 {
   "name": "kosmodrom",
   "version": "1.0.0",
-  "description": "Kosmodrom task tracker in Cursor: projects, features, tasks, bugs, team chats and code context through the Kosmodrom MCP server.",
+  "description": "Kosmodrom task tracker in Grok Build (formerly Cursor): projects, features, tasks, bugs, team chats and code context through the Kosmodrom MCP server.",
   "author": {
     "name": "SOFTARTEL LIMITED",
     "email": "info@soft-artel.com"
