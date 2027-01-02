@@ -4,7 +4,7 @@
   "description": "Kosmodrom task tracker in Grok Build (formerly Cursor): projects, features, tasks, bugs, team chats and code context through the Kosmodrom MCP server.",
   "author": {
     "name": "SOFTARTEL LIMITED",
-    "email": "info@soft-artel.com"
+    "email": "info@kosmodrom.ai"
   },
   "homepage": "https://www.kosmodrom.ai/en/",
   "repository": "https://github.com/Kosmodrom-ai/plugin-cursor",
